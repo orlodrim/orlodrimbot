@@ -214,10 +214,11 @@ string composeMessage(const Post& post, const PostAnalysis& postAnalysis) {
                   contacts, ".\n");
     } else if (postAnalysis.sectionType == SectionType::FRAMABOT_POST_DELETION_MESSAGE) {
       cbl::append(message,
-                  "Comme la page a déjà été supprimée une première fois, vous ne pourrez pas intervenir dessus pour "
-                  "l'instant. Si vous souhaitez que la version originale soit restaurée ou que la nouvelle soit "
-                  "conservée, faites une demande sur [[Wikipédia:Demande de restauration de page]]. Pour les questions "
-                  "plus générales, vous pouvez vous adresser ",
+                  "En recréant la page juste après sa suppression par un administrateur, vous avez déclenché le "
+                  "mécanisme automatique qui empêche les contournements de suppression. "
+                  "Si vous êtes en désaccord avec la suppression initiale, faites plutôt une demande sur "
+                  "[[Wikipédia:Demande de restauration de page]] (évitez d'intervenir directement sur la page "
+                  "concernée en attendant la réponse). Pour les questions plus générales, vous pouvez vous adresser ",
                   contacts, ".\n");
     } else {
       cbl::append(message, "Vous pouvez par exemple vous adresser ", contacts, ".\n");
@@ -534,7 +535,11 @@ bool LostMessages::extractPostContent(const Post& post, PostAnalysis& postAnalys
       } else if (sectionTitle.find("Recréation de la page") != string::npos) {
         postAnalysis.sectionType = SectionType::FRAMABOT_POST_DELETION_MESSAGE;
       }
-      // TODO handle newly created patrolling bot(s) and adapt SectionType::SALEBOT_REVERT_MESSAGE;
+    } else if (section.find("|Salebot]]") != string::npos) {
+      // TODO: Salebot is no longer active. Update this section once it has been replaced by another bot.
+      if (sectionTitle.find("Salebot a annulé votre modification") != string::npos) {
+        postAnalysis.sectionType = SectionType::SALEBOT_REVERT_MESSAGE;
+      }
     } else if (section.find("|NaggoBot]]") != string::npos &&
                sectionTitle.find("Concernant votre demande de restauration") != string::npos) {
       postAnalysis.sectionType = SectionType::NAGGOBOT_UNDELETE_REQUEST_MESSAGE;

@@ -364,7 +364,7 @@ private:
         :Quoi ? (llmcat=WikiQuestion) [[Utilisateur:TestUser|TestUser]]
         ::Bonjour TestUser,
         ::Je suis un robot de Wikipédia. J'ai remarqué que vous avez répondu à un message envoyé par un autre robot. Nous les robots ne pouvons pas comprendre les messages qui nous sont écrits ! '''Aucun humain ne sera prévenu de votre message''' si vous ne le postez pas à l'endroit approprié.
-        ::Comme la page a déjà été supprimée une première fois, vous ne pourrez pas intervenir dessus pour l'instant. Si vous souhaitez que la version originale soit restaurée ou que la nouvelle soit conservée, faites une demande sur [[Wikipédia:Demande de restauration de page]]. Pour les questions plus générales, vous pouvez vous adresser au [[Wikipédia:Forum des nouveaux|forum des nouveaux]].
+        ::En recréant la page juste après sa suppression par un administrateur, vous avez déclenché le mécanisme automatique qui empêche les contournements de suppression. Si vous êtes en désaccord avec la suppression initiale, faites plutôt une demande sur [[Wikipédia:Demande de restauration de page]] (évitez d'intervenir directement sur la page concernée en attendant la réponse). Pour les questions plus générales, vous pouvez vous adresser au [[Wikipédia:Forum des nouveaux|forum des nouveaux]].
         ::~~~~)"));
   }
   CBL_TEST_CASE(QuestionAfterNaggoBotMessage) {
