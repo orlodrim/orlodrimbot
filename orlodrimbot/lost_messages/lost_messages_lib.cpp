@@ -82,10 +82,8 @@ bool isAutoreplyFromThisScript(string_view user, string_view comment) {
 string makeGreeting(string_view user, bool notify) {
   if (notify) {
     return cbl::concat("Bonjour {{notif-|", user, "}}");
-  } else if (mwc::getAccountType(user) == mwc::AccountType::TEMP_USER) {
-    return "Bonjour";
   } else {
-    return cbl::concat("Bonjour ", user);
+    return "{{{{{|safesubst:}}}Salutation pour message préformaté}},";
   }
 }
 
