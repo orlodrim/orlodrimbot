@@ -83,7 +83,7 @@ string makeGreeting(string_view user, bool notify) {
   if (notify) {
     return cbl::concat("Bonjour {{notif-|", user, "}}");
   } else {
-    return "{{{{{|safesubst:}}}Salutation pour message préformaté}},";
+    return "{{{{{|safesubst:}}}Salutation pour message préformaté}}";
   }
 }
 
