@@ -120,7 +120,7 @@ public:
   RunResult run(const mwc::Wiki& wiki, string_view threadContent) const override {
     static const re2::RE2 reChecked(
         R"(\{\{\s*([Ff]ait|[Nn]on|[Oo]ui|[Dd]éplacée|[Ss]uppression +immédiate|[Hh][Cc]|[Cc]roix3|[Pp]as +fait|)"
-        R"([Aa]F)\s*[|}]|\([Tt]raitée?\)|\[[Tt]raitée?\])");
+        R"([Aa]F)\s*[|}]|\([Tt]raitée?\)|\[[Tt]raitée?\]|\([Rr]ésolue?\))");
     bool match = RE2::PartialMatch(wikicode::stripComments(extractThreadTitle(threadContent)), reChecked);
     return {.action = match ? ThreadAction::ARCHIVE : ThreadAction::KEEP};
   }
