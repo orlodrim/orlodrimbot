@@ -175,6 +175,8 @@ WRITE Discussion utilisateur:Exemple
  Message. [[Utilisateur:Exemple]] 1 janvier 2000 à 00:00 (CET)
  == [traité] Section 8 ==
  Message. [[Utilisateur:Exemple]] 1 janvier 2000 à 00:00 (CET)
+ == (résolu) Section 9 ==
+ Message. [[Utilisateur:Exemple]] 1 janvier 2000 à 00:00 (CET)
 ARCHIVE Discussion utilisateur:Exemple
 CHECK Discussion utilisateur:Exemple
  {{Archivage par bot|algo=checked+old(7d)|minthreadstoarchive=1|minthreadsleft=0|counter=1}}
@@ -196,6 +198,8 @@ CHECK Discussion utilisateur:Exemple/Archive 1
  == (Traitée) Section 7 ==
  Message. [[Utilisateur:Exemple]] 1 janvier 2000 à 00:00 (CET)
  == [traité] Section 8 ==
+ Message. [[Utilisateur:Exemple]] 1 janvier 2000 à 00:00 (CET)
+ == (résolu) Section 9 ==
  Message. [[Utilisateur:Exemple]] 1 janvier 2000 à 00:00 (CET)
 #
 # "fdn" algorithm
